@@ -4,19 +4,93 @@ All URIs are relative to *https://farlook.invalid*
 
 | Method | HTTP request | Description |
 | ------ | ------------ | ----------- |
+| [**auth_status**](FarlookApi.md#auth_status) | **GET** /v1/auth/status | Check your API key |
 | [**batch_extract**](FarlookApi.md#batch_extract) | **POST** /v1/batch-extract | Extract a list of public pages |
 | [**cancel_job**](FarlookApi.md#cancel_job) | **POST** /v1/jobs/{id}/cancel | Cancel a job |
+| [**contents**](FarlookApi.md#contents) | **POST** /v1/contents | Read archived pages |
 | [**crawl**](FarlookApi.md#crawl) | **POST** /v1/crawl | Read a bounded set of site pages |
+| [**create_monitor**](FarlookApi.md#create_monitor) | **POST** /v1/monitors | Schedule page or site checks |
 | [**extract**](FarlookApi.md#extract) | **POST** /v1/extract | Turn a page into readable content |
+| [**get_monitor**](FarlookApi.md#get_monitor) | **GET** /v1/monitors/{id} | Inspect a monitor and its pages |
 | [**job**](FarlookApi.md#job) | **GET** /v1/jobs/{id} | Get a job and its result |
 | [**jobs**](FarlookApi.md#jobs) | **GET** /v1/jobs | List background jobs |
 | [**logs**](FarlookApi.md#logs) | **GET** /v1/logs | List request logs |
 | [**map**](FarlookApi.md#map) | **POST** /v1/map | Discover page and sitemap URLs |
+| [**monitor_history**](FarlookApi.md#monitor_history) | **GET** /v1/monitors/{id}/history | Read change history and alert status |
+| [**monitors**](FarlookApi.md#monitors) | **GET** /v1/monitors | List workspace monitors |
 | [**register_webhook**](FarlookApi.md#register_webhook) | **POST** /v1/jobs/{id}/webhook | Register a completion webhook |
 | [**research**](FarlookApi.md#research) | **POST** /v1/research | Generate a source-linked report |
+| [**rewind**](FarlookApi.md#rewind) | **POST** /v1/rewind | Inspect page history |
 | [**search**](FarlookApi.md#search) | **POST** /v1/search | Find pages across the web |
+| [**stop_monitor**](FarlookApi.md#stop_monitor) | **DELETE** /v1/monitors/{id} | Stop a monitor and delete its history |
 | [**usage**](FarlookApi.md#usage) | **GET** /v1/usage | Read your workspace balance |
 | [**webhook_status**](FarlookApi.md#webhook_status) | **GET** /v1/jobs/{id}/webhook | Read webhook delivery status |
+
+
+## auth_status
+
+> <AuthStatus200Response> auth_status
+
+Check your API key
+
+Verify an active workspace API key and list its permissions. Credits are null without the usage scope.
+
+### Examples
+
+```ruby
+require 'time'
+require 'farlook-sdk'
+# setup authorization
+Farlook.configure do |config|
+  # Configure Bearer authorization: bearerAuth
+  config.access_token = 'YOUR_BEARER_TOKEN'
+end
+
+api_instance = Farlook::FarlookApi.new
+
+begin
+  # Check your API key
+  result = api_instance.auth_status
+  p result
+rescue Farlook::ApiError => e
+  puts "Error when calling FarlookApi->auth_status: #{e}"
+end
+```
+
+#### Using the auth_status_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<AuthStatus200Response>, Integer, Hash)> auth_status_with_http_info
+
+```ruby
+begin
+  # Check your API key
+  data, status_code, headers = api_instance.auth_status_with_http_info
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <AuthStatus200Response>
+rescue Farlook::ApiError => e
+  puts "Error when calling FarlookApi->auth_status_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+This endpoint does not need any parameter.
+
+### Return type
+
+[**AuthStatus200Response**](AuthStatus200Response.md)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
 
 
 ## batch_extract
@@ -39,7 +113,7 @@ Farlook.configure do |config|
 end
 
 api_instance = Farlook::FarlookApi.new
-batch_extract_request = Farlook::BatchExtractRequest.new({urls: ['urls_example']}) # BatchExtractRequest | 
+batch_extract_request = Farlook::BatchExtractRequest.new({urls: ['urls_example']}) # BatchExtractRequest |
 opts = {
   idempotency_key: 'idempotency_key_example' # String | Use a unique key per logical operation and reuse it for retries with identical input.
 }
@@ -161,6 +235,79 @@ end
 - **Accept**: application/json
 
 
+## contents
+
+> <Contents200Response> contents(contents_request, opts)
+
+Read archived pages
+
+Read up to ten known URLs by a UTC cutoff. Normalized duplicates count once. Check statuses for missing pages. Never contacts the live site. All plans use the same credit rates. The maximum cost is reserved upfront. Missing pages are free. Local fallbacks have no AI surcharge. See usage.credits for the final cost.
+
+### Examples
+
+```ruby
+require 'time'
+require 'farlook-sdk'
+# setup authorization
+Farlook.configure do |config|
+  # Configure Bearer authorization: bearerAuth
+  config.access_token = 'YOUR_BEARER_TOKEN'
+end
+
+api_instance = Farlook::FarlookApi.new
+contents_request = Farlook::ContentsRequest.new({ids: ['ids_example'], snapshot_as_of: 'snapshot_as_of_example'}) # ContentsRequest |
+opts = {
+  idempotency_key: 'idempotency_key_example' # String | Use a unique key per logical operation and reuse it for retries with identical input.
+}
+
+begin
+  # Read archived pages
+  result = api_instance.contents(contents_request, opts)
+  p result
+rescue Farlook::ApiError => e
+  puts "Error when calling FarlookApi->contents: #{e}"
+end
+```
+
+#### Using the contents_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<Contents200Response>, Integer, Hash)> contents_with_http_info(contents_request, opts)
+
+```ruby
+begin
+  # Read archived pages
+  data, status_code, headers = api_instance.contents_with_http_info(contents_request, opts)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <Contents200Response>
+rescue Farlook::ApiError => e
+  puts "Error when calling FarlookApi->contents_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **contents_request** | [**ContentsRequest**](ContentsRequest.md) |  |  |
+| **idempotency_key** | **String** | Use a unique key per logical operation and reuse it for retries with identical input. | [optional] |
+
+### Return type
+
+[**Contents200Response**](Contents200Response.md)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+
 ## crawl
 
 > <Map202Response> crawl(crawl_request, opts)
@@ -181,7 +328,7 @@ Farlook.configure do |config|
 end
 
 api_instance = Farlook::FarlookApi.new
-crawl_request = Farlook::CrawlRequest.new({url: 'url_example'}) # CrawlRequest | 
+crawl_request = Farlook::CrawlRequest.new({url: 'url_example'}) # CrawlRequest |
 opts = {
   idempotency_key: 'idempotency_key_example' # String | Use a unique key per logical operation and reuse it for retries with identical input.
 }
@@ -234,13 +381,13 @@ end
 - **Accept**: application/json
 
 
-## extract
+## create_monitor
 
-> <Extract200Response> extract(extract_request, opts)
+> <CreateMonitor201Response> create_monitor(create_monitor_request)
 
-Turn a page into readable content
+Schedule page or site checks
 
-Fetches one public HTML page and extracts its main content. Optional schema requests structured JSON from the configured model. No JavaScript rendering, browser interactions, PDF/OCR or external-provider fallback.
+Create up to 10 schedules per workspace. Identical settings return the existing monitor. Failed checks are free.
 
 ### Examples
 
@@ -254,7 +401,76 @@ Farlook.configure do |config|
 end
 
 api_instance = Farlook::FarlookApi.new
-extract_request = Farlook::ExtractRequest.new({url: 'url_example'}) # ExtractRequest | 
+create_monitor_request = Farlook::CreateMonitorRequest.new({url: 'url_example'}) # CreateMonitorRequest |
+
+begin
+  # Schedule page or site checks
+  result = api_instance.create_monitor(create_monitor_request)
+  p result
+rescue Farlook::ApiError => e
+  puts "Error when calling FarlookApi->create_monitor: #{e}"
+end
+```
+
+#### Using the create_monitor_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<CreateMonitor201Response>, Integer, Hash)> create_monitor_with_http_info(create_monitor_request)
+
+```ruby
+begin
+  # Schedule page or site checks
+  data, status_code, headers = api_instance.create_monitor_with_http_info(create_monitor_request)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <CreateMonitor201Response>
+rescue Farlook::ApiError => e
+  puts "Error when calling FarlookApi->create_monitor_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **create_monitor_request** | [**CreateMonitorRequest**](CreateMonitorRequest.md) |  |  |
+
+### Return type
+
+[**CreateMonitor201Response**](CreateMonitor201Response.md)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+
+## extract
+
+> <Extract200Response> extract(extract_request, opts)
+
+Turn a page into readable content
+
+Extracts a public page or supported document, including PDFs with a text layer. A configured renderer can retry dynamic pages. Optional schema requests structured JSON after extraction. Browser actions and OCR are unavailable. Set snapshotAsOf for archive-only extraction with optional summary and highlights. All plans use the same credit rates. The maximum cost is reserved upfront. Missing pages are free. Local fallbacks have no AI surcharge. See usage.credits for the final cost.
+
+### Examples
+
+```ruby
+require 'time'
+require 'farlook-sdk'
+# setup authorization
+Farlook.configure do |config|
+  # Configure Bearer authorization: bearerAuth
+  config.access_token = 'YOUR_BEARER_TOKEN'
+end
+
+api_instance = Farlook::FarlookApi.new
+extract_request = Farlook::ExtractRequest.new({url: 'url_example'}) # ExtractRequest |
 opts = {
   idempotency_key: 'idempotency_key_example' # String | Use a unique key per logical operation and reuse it for retries with identical input.
 }
@@ -304,6 +520,75 @@ end
 ### HTTP request headers
 
 - **Content-Type**: application/json
+- **Accept**: application/json
+
+
+## get_monitor
+
+> <GetMonitor200Response> get_monitor(id)
+
+Inspect a monitor and its pages
+
+Read the latest status, alert channels and discovered page schedules for a workspace monitor.
+
+### Examples
+
+```ruby
+require 'time'
+require 'farlook-sdk'
+# setup authorization
+Farlook.configure do |config|
+  # Configure Bearer authorization: bearerAuth
+  config.access_token = 'YOUR_BEARER_TOKEN'
+end
+
+api_instance = Farlook::FarlookApi.new
+id = 'id_example' # String | Monitor ID returned by creation or listing.
+
+begin
+  # Inspect a monitor and its pages
+  result = api_instance.get_monitor(id)
+  p result
+rescue Farlook::ApiError => e
+  puts "Error when calling FarlookApi->get_monitor: #{e}"
+end
+```
+
+#### Using the get_monitor_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<GetMonitor200Response>, Integer, Hash)> get_monitor_with_http_info(id)
+
+```ruby
+begin
+  # Inspect a monitor and its pages
+  data, status_code, headers = api_instance.get_monitor_with_http_info(id)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <GetMonitor200Response>
+rescue Farlook::ApiError => e
+  puts "Error when calling FarlookApi->get_monitor_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **id** | **String** | Monitor ID returned by creation or listing. |  |
+
+### Return type
+
+[**GetMonitor200Response**](GetMonitor200Response.md)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
 - **Accept**: application/json
 
 
@@ -550,7 +835,7 @@ Farlook.configure do |config|
 end
 
 api_instance = Farlook::FarlookApi.new
-map_request = Farlook::MapRequest.new({url: 'url_example'}) # MapRequest | 
+map_request = Farlook::MapRequest.new({url: 'url_example'}) # MapRequest |
 opts = {
   idempotency_key: 'idempotency_key_example' # String | Use a unique key per logical operation and reuse it for retries with identical input.
 }
@@ -603,6 +888,145 @@ end
 - **Accept**: application/json
 
 
+## monitor_history
+
+> <MonitorHistory200Response> monitor_history(id, opts)
+
+Read change history and alert status
+
+Read up to 50 changes per page from the last 365 days, newest first. Use next_before for older changes.
+
+### Examples
+
+```ruby
+require 'time'
+require 'farlook-sdk'
+# setup authorization
+Farlook.configure do |config|
+  # Configure Bearer authorization: bearerAuth
+  config.access_token = 'YOUR_BEARER_TOKEN'
+end
+
+api_instance = Farlook::FarlookApi.new
+id = 'id_example' # String | Monitor ID returned by creation or listing.
+opts = {
+  before: 56 # Integer | Exclusive cursor from next_before.
+}
+
+begin
+  # Read change history and alert status
+  result = api_instance.monitor_history(id, opts)
+  p result
+rescue Farlook::ApiError => e
+  puts "Error when calling FarlookApi->monitor_history: #{e}"
+end
+```
+
+#### Using the monitor_history_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<MonitorHistory200Response>, Integer, Hash)> monitor_history_with_http_info(id, opts)
+
+```ruby
+begin
+  # Read change history and alert status
+  data, status_code, headers = api_instance.monitor_history_with_http_info(id, opts)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <MonitorHistory200Response>
+rescue Farlook::ApiError => e
+  puts "Error when calling FarlookApi->monitor_history_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **id** | **String** | Monitor ID returned by creation or listing. |  |
+| **before** | **Integer** | Exclusive cursor from next_before. | [optional] |
+
+### Return type
+
+[**MonitorHistory200Response**](MonitorHistory200Response.md)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+
+## monitors
+
+> <Monitors200Response> monitors
+
+List workspace monitors
+
+Read schedules and their latest check status, ordered by URL.
+
+### Examples
+
+```ruby
+require 'time'
+require 'farlook-sdk'
+# setup authorization
+Farlook.configure do |config|
+  # Configure Bearer authorization: bearerAuth
+  config.access_token = 'YOUR_BEARER_TOKEN'
+end
+
+api_instance = Farlook::FarlookApi.new
+
+begin
+  # List workspace monitors
+  result = api_instance.monitors
+  p result
+rescue Farlook::ApiError => e
+  puts "Error when calling FarlookApi->monitors: #{e}"
+end
+```
+
+#### Using the monitors_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<Monitors200Response>, Integer, Hash)> monitors_with_http_info
+
+```ruby
+begin
+  # List workspace monitors
+  data, status_code, headers = api_instance.monitors_with_http_info
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <Monitors200Response>
+rescue Farlook::ApiError => e
+  puts "Error when calling FarlookApi->monitors_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+This endpoint does not need any parameter.
+
+### Return type
+
+[**Monitors200Response**](Monitors200Response.md)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+
 ## register_webhook
 
 > <WebhookStatus200Response> register_webhook(id, register_webhook_request, opts)
@@ -624,7 +1048,7 @@ end
 
 api_instance = Farlook::FarlookApi.new
 id = 'id_example' # String | Job ID returned by map, crawl, batch extract or research.
-register_webhook_request = Farlook::RegisterWebhookRequest.new({url: 'url_example', secret: 'secret_example'}) # RegisterWebhookRequest | 
+register_webhook_request = Farlook::RegisterWebhookRequest.new({url: 'url_example', secret: 'secret_example'}) # RegisterWebhookRequest |
 opts = {
   idempotency_key: 'idempotency_key_example' # String | Use a unique key per logical operation and reuse it for retries with identical input.
 }
@@ -684,7 +1108,7 @@ end
 
 Generate a source-linked report
 
-Searches for up to 10 source URLs for mini or 20 for pro, then extracts their main text before report generation. The maximum is reserved upfront; unused credits are returned after settlement. Up to four extractions run concurrently within a 120-second source budget. Failed sources are excluded and listed in source_errors; if none succeed, the job fails and its reservation is refunded. The model receives at most 6,000 characters per successful page. evidence_type is extracted_pages. Citation identifiers are checked; this is not independent fact verification or iterative research.
+Searches for up to 10 source URLs in either mode, then extracts their main text before report generation. The maximum is reserved upfront; unused credits are returned after settlement. Up to four extractions run concurrently within a 120-second source budget. Failed sources are excluded and listed in source_errors; if none succeed, the job fails and its reservation is refunded. The model receives at most 6,000 characters per successful page. evidence_type is extracted_pages. Citation identifiers are checked; this is not independent fact verification or iterative research.
 
 ### Examples
 
@@ -698,7 +1122,7 @@ Farlook.configure do |config|
 end
 
 api_instance = Farlook::FarlookApi.new
-research_request = Farlook::ResearchRequest.new({query: 'query_example'}) # ResearchRequest | 
+research_request = Farlook::ResearchRequest.new({query: 'query_example'}) # ResearchRequest |
 opts = {
   idempotency_key: 'idempotency_key_example' # String | Use a unique key per logical operation and reuse it for retries with identical input.
 }
@@ -751,13 +1175,13 @@ end
 - **Accept**: application/json
 
 
-## search
+## rewind
 
-> <Search200Response> search(search_request, opts)
+> <Rewind200Response> rewind(rewind_request, opts)
 
-Find pages across the web
+Inspect page history
 
-Returns ranked search results and formatted search excerpts. Basic and advanced use the same backend. Requested results are billed in blocks of ten.
+Read one archived URL with snapshotAsOf. For diff add compareAsOf and formats [\"diff\"]. For recent capture dates use formats [\"timeline\"] alone. Coverage is limited to the three latest eligible collections per cutoff. All plans use the same credit rates. The maximum cost is reserved upfront. Missing pages are free. Local fallbacks have no AI surcharge. See usage.credits for the final cost.
 
 ### Examples
 
@@ -771,7 +1195,80 @@ Farlook.configure do |config|
 end
 
 api_instance = Farlook::FarlookApi.new
-search_request = Farlook::SearchRequest.new({query: 'query_example'}) # SearchRequest | 
+rewind_request = Farlook::RewindRequest.new({url: 'url_example'}) # RewindRequest |
+opts = {
+  idempotency_key: 'idempotency_key_example' # String | Use a unique key per logical operation and reuse it for retries with identical input.
+}
+
+begin
+  # Inspect page history
+  result = api_instance.rewind(rewind_request, opts)
+  p result
+rescue Farlook::ApiError => e
+  puts "Error when calling FarlookApi->rewind: #{e}"
+end
+```
+
+#### Using the rewind_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<Rewind200Response>, Integer, Hash)> rewind_with_http_info(rewind_request, opts)
+
+```ruby
+begin
+  # Inspect page history
+  data, status_code, headers = api_instance.rewind_with_http_info(rewind_request, opts)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <Rewind200Response>
+rescue Farlook::ApiError => e
+  puts "Error when calling FarlookApi->rewind_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **rewind_request** | [**RewindRequest**](RewindRequest.md) |  |  |
+| **idempotency_key** | **String** | Use a unique key per logical operation and reuse it for retries with identical input. | [optional] |
+
+### Return type
+
+[**Rewind200Response**](Rewind200Response.md)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+
+## search
+
+> <Search200Response> search(search_request, opts)
+
+Find pages across the web
+
+Returns up to 10 ranked search results and formatted excerpts. Basic and advanced use the same backend and price.
+
+### Examples
+
+```ruby
+require 'time'
+require 'farlook-sdk'
+# setup authorization
+Farlook.configure do |config|
+  # Configure Bearer authorization: bearerAuth
+  config.access_token = 'YOUR_BEARER_TOKEN'
+end
+
+api_instance = Farlook::FarlookApi.new
+search_request = Farlook::SearchRequest.new({query: 'query_example'}) # SearchRequest |
 opts = {
   idempotency_key: 'idempotency_key_example' # String | Use a unique key per logical operation and reuse it for retries with identical input.
 }
@@ -821,6 +1318,75 @@ end
 ### HTTP request headers
 
 - **Content-Type**: application/json
+- **Accept**: application/json
+
+
+## stop_monitor
+
+> <StopMonitor200Response> stop_monitor(id)
+
+Stop a monitor and delete its history
+
+Permanently delete the schedule, snapshots, history and pending notifications.
+
+### Examples
+
+```ruby
+require 'time'
+require 'farlook-sdk'
+# setup authorization
+Farlook.configure do |config|
+  # Configure Bearer authorization: bearerAuth
+  config.access_token = 'YOUR_BEARER_TOKEN'
+end
+
+api_instance = Farlook::FarlookApi.new
+id = 'id_example' # String | Monitor ID returned by creation or listing.
+
+begin
+  # Stop a monitor and delete its history
+  result = api_instance.stop_monitor(id)
+  p result
+rescue Farlook::ApiError => e
+  puts "Error when calling FarlookApi->stop_monitor: #{e}"
+end
+```
+
+#### Using the stop_monitor_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<StopMonitor200Response>, Integer, Hash)> stop_monitor_with_http_info(id)
+
+```ruby
+begin
+  # Stop a monitor and delete its history
+  data, status_code, headers = api_instance.stop_monitor_with_http_info(id)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <StopMonitor200Response>
+rescue Farlook::ApiError => e
+  puts "Error when calling FarlookApi->stop_monitor_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **id** | **String** | Monitor ID returned by creation or listing. |  |
+
+### Return type
+
+[**StopMonitor200Response**](StopMonitor200Response.md)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
 - **Accept**: application/json
 
 
@@ -957,4 +1523,3 @@ end
 
 - **Content-Type**: Not defined
 - **Accept**: application/json
-
