@@ -13,7 +13,7 @@
 Add this line to your `Gemfile` and run `bundle install`.
 
 ```ruby
-gem "farlook-sdk", git: "https://github.com/farlookhq/farlook-ruby.git", tag: "v0.2.0"
+gem "farlook-sdk", "~> 0.2.0"
 ```
 
 ## Connect your workspace
