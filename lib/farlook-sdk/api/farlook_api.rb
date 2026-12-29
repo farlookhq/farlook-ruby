@@ -459,6 +459,450 @@ module Farlook
       return data, status_code, headers
     end
 
+    # Call a Farlook Data method
+    # Check the scope and availability in GET /v1/data/methods/{platform}/{method}. Only methods marked Available accept live requests. Start allows 50 successful Social requests per workspace per UTC month, including pages. Reuse cursors with the same input. Replays outside the permitted retention period return 409.
+    # @param platform [String] Platform identifier, e.g. twitter.
+    # @param method [String] Method identifier, e.g. profile.
+    # @param request_body [Hash<String, Object>]
+    # @param [Hash] opts the optional parameters
+    # @option opts [String] :idempotency_key Use a unique key per logical operation and reuse it for retries with identical input.
+    # @return [Hash<String, Object>]
+    def data_call(platform, method, request_body, opts = {})
+      data, _status_code, _headers = data_call_with_http_info(platform, method, request_body, opts)
+      data
+    end
+
+    # Call a Farlook Data method
+    # Check the scope and availability in GET /v1/data/methods/{platform}/{method}. Only methods marked Available accept live requests. Start allows 50 successful Social requests per workspace per UTC month, including pages. Reuse cursors with the same input. Replays outside the permitted retention period return 409.
+    # @param platform [String] Platform identifier, e.g. twitter.
+    # @param method [String] Method identifier, e.g. profile.
+    # @param request_body [Hash<String, Object>]
+    # @param [Hash] opts the optional parameters
+    # @option opts [String] :idempotency_key Use a unique key per logical operation and reuse it for retries with identical input.
+    # @return [Array<(Hash<String, Object>, Integer, Hash)>] Hash<String, Object> data, response status code and response headers
+    def data_call_with_http_info(platform, method, request_body, opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: FarlookApi.data_call ...'
+      end
+      # verify the required parameter 'platform' is set
+      unless platform.is_a?(String) && /\A[a-z][a-z0-9_]{0,39}\z/.match?(platform)
+        fail ArgumentError, "Invalid Data platform when calling FarlookApi.data_call"
+      end
+      # verify the required parameter 'method' is set
+      unless method.is_a?(String) && /\A[a-z][a-z0-9_]{0,79}\z/.match?(method)
+        fail ArgumentError, "Invalid Data method when calling FarlookApi.data_call"
+      end
+      # verify the required parameter 'request_body' is set
+      if @api_client.config.client_side_validation && request_body.nil?
+        fail ArgumentError, "Missing the required parameter 'request_body' when calling FarlookApi.data_call"
+      end
+      if @api_client.config.client_side_validation && !opts[:'idempotency_key'].nil? && opts[:'idempotency_key'].to_s.length > 128
+        fail ArgumentError, 'invalid value for "opts[:"idempotency_key"]" when calling FarlookApi.data_call, the character length must be smaller than or equal to 128.'
+      end
+
+      if @api_client.config.client_side_validation && !opts[:'idempotency_key'].nil? && opts[:'idempotency_key'].to_s.length < 1
+        fail ArgumentError, 'invalid value for "opts[:"idempotency_key"]" when calling FarlookApi.data_call, the character length must be greater than or equal to 1.'
+      end
+
+      pattern = Regexp.new(/^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$/)
+      if @api_client.config.client_side_validation && !opts[:'idempotency_key'].nil? && opts[:'idempotency_key'] !~ pattern
+        fail ArgumentError, "invalid value for 'opts[:\"idempotency_key\"]' when calling FarlookApi.data_call, must conform to the pattern #{pattern}."
+      end
+
+      # resource path
+      local_var_path = '/v1/data/{platform}/{method}'.sub('{' + 'platform' + '}', CGI.escape(platform.to_s)).sub('{' + 'method' + '}', CGI.escape(method.to_s))
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json']) unless header_params['Accept']
+      # HTTP header 'Content-Type'
+      content_type = @api_client.select_header_content_type(['application/json'])
+      if !content_type.nil?
+          header_params['Content-Type'] = content_type
+      end
+      header_params[:'Idempotency-Key'] = opts[:'idempotency_key'] if !opts[:'idempotency_key'].nil?
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body] || @api_client.object_to_http_body(request_body)
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'Hash<String, Object>'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['bearerAuth']
+
+      new_options = opts.merge(
+        :operation => :"FarlookApi.data_call",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:POST, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: FarlookApi#data_call\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # Read Data categories
+    # List the categories visible to this key. Filter by category, platform or search text.
+    # @param [Hash] opts the optional parameters
+    # @option opts [String] :category Catalog category.
+    # @option opts [String] :platform Catalog platform.
+    # @option opts [String] :q Catalog q.
+    # @option opts [Integer] :limit Catalog limit.
+    # @option opts [String] :cursor Catalog cursor.
+    # @return [Hash<String, Object>]
+    def data_categories(opts = {})
+      data, _status_code, _headers = data_categories_with_http_info(opts)
+      data
+    end
+
+    # Read Data categories
+    # List the categories visible to this key. Filter by category, platform or search text.
+    # @param [Hash] opts the optional parameters
+    # @option opts [String] :category Catalog category.
+    # @option opts [String] :platform Catalog platform.
+    # @option opts [String] :q Catalog q.
+    # @option opts [Integer] :limit Catalog limit.
+    # @option opts [String] :cursor Catalog cursor.
+    # @return [Array<(Hash<String, Object>, Integer, Hash)>] Hash<String, Object> data, response status code and response headers
+    def data_categories_with_http_info(opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: FarlookApi.data_categories ...'
+      end
+      # resource path
+      local_var_path = '/v1/data/categories'
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+      query_params[:'category'] = opts[:'category'] if !opts[:'category'].nil?
+      query_params[:'platform'] = opts[:'platform'] if !opts[:'platform'].nil?
+      query_params[:'q'] = opts[:'q'] if !opts[:'q'].nil?
+      query_params[:'limit'] = opts[:'limit'] if !opts[:'limit'].nil?
+      query_params[:'cursor'] = opts[:'cursor'] if !opts[:'cursor'].nil?
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json']) unless header_params['Accept']
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'Hash<String, Object>'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['bearerAuth']
+
+      new_options = opts.merge(
+        :operation => :"FarlookApi.data_categories",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:GET, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: FarlookApi#data_categories\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # Read Data method
+    # Inspect the input and output schemas, page price, limits and examples for one method.
+    # @param platform [String] Platform identifier.
+    # @param method [String] Method identifier.
+    # @param [Hash] opts the optional parameters
+    # @return [Hash<String, Object>]
+    def data_method(platform, method, opts = {})
+      data, _status_code, _headers = data_method_with_http_info(platform, method, opts)
+      data
+    end
+
+    # Read Data method
+    # Inspect the input and output schemas, page price, limits and examples for one method.
+    # @param platform [String] Platform identifier.
+    # @param method [String] Method identifier.
+    # @param [Hash] opts the optional parameters
+    # @return [Array<(Hash<String, Object>, Integer, Hash)>] Hash<String, Object> data, response status code and response headers
+    def data_method_with_http_info(platform, method, opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: FarlookApi.data_method ...'
+      end
+      # verify the required parameter 'platform' is set
+      unless platform.is_a?(String) && /\A[a-z][a-z0-9_]{0,39}\z/.match?(platform)
+        fail ArgumentError, "Invalid Data platform when calling FarlookApi.data_method"
+      end
+      # verify the required parameter 'method' is set
+      unless method.is_a?(String) && /\A[a-z][a-z0-9_]{0,79}\z/.match?(method)
+        fail ArgumentError, "Invalid Data method when calling FarlookApi.data_method"
+      end
+      # resource path
+      local_var_path = '/v1/data/methods/{platform}/{method}'.sub('{' + 'platform' + '}', CGI.escape(platform.to_s)).sub('{' + 'method' + '}', CGI.escape(method.to_s))
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json']) unless header_params['Accept']
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'Hash<String, Object>'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['bearerAuth']
+
+      new_options = opts.merge(
+        :operation => :"FarlookApi.data_method",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:GET, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: FarlookApi#data_method\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # Read Data methods
+    # Browse method IDs, prices and delivery status. Planned Social schemas may change before release and have no published price. Only verified entries are available.
+    # @param [Hash] opts the optional parameters
+    # @option opts [String] :category Catalog category.
+    # @option opts [String] :platform Catalog platform.
+    # @option opts [String] :q Catalog q.
+    # @option opts [Integer] :limit Catalog limit.
+    # @option opts [String] :cursor Catalog cursor.
+    # @return [Hash<String, Object>]
+    def data_methods(opts = {})
+      data, _status_code, _headers = data_methods_with_http_info(opts)
+      data
+    end
+
+    # Read Data methods
+    # Browse method IDs, prices and delivery status. Planned Social schemas may change before release and have no published price. Only verified entries are available.
+    # @param [Hash] opts the optional parameters
+    # @option opts [String] :category Catalog category.
+    # @option opts [String] :platform Catalog platform.
+    # @option opts [String] :q Catalog q.
+    # @option opts [Integer] :limit Catalog limit.
+    # @option opts [String] :cursor Catalog cursor.
+    # @return [Array<(Hash<String, Object>, Integer, Hash)>] Hash<String, Object> data, response status code and response headers
+    def data_methods_with_http_info(opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: FarlookApi.data_methods ...'
+      end
+      # resource path
+      local_var_path = '/v1/data/methods'
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+      query_params[:'category'] = opts[:'category'] if !opts[:'category'].nil?
+      query_params[:'platform'] = opts[:'platform'] if !opts[:'platform'].nil?
+      query_params[:'q'] = opts[:'q'] if !opts[:'q'].nil?
+      query_params[:'limit'] = opts[:'limit'] if !opts[:'limit'].nil?
+      query_params[:'cursor'] = opts[:'cursor'] if !opts[:'cursor'].nil?
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json']) unless header_params['Accept']
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'Hash<String, Object>'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['bearerAuth']
+
+      new_options = opts.merge(
+        :operation => :"FarlookApi.data_methods",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:GET, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: FarlookApi#data_methods\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # Read Data platform
+    # Look up a platform and its category identifiers. Use the platform filter to list its methods.
+    # @param platform [String] Platform identifier.
+    # @param [Hash] opts the optional parameters
+    # @return [Hash<String, Object>]
+    def data_platform(platform, opts = {})
+      data, _status_code, _headers = data_platform_with_http_info(platform, opts)
+      data
+    end
+
+    # Read Data platform
+    # Look up a platform and its category identifiers. Use the platform filter to list its methods.
+    # @param platform [String] Platform identifier.
+    # @param [Hash] opts the optional parameters
+    # @return [Array<(Hash<String, Object>, Integer, Hash)>] Hash<String, Object> data, response status code and response headers
+    def data_platform_with_http_info(platform, opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: FarlookApi.data_platform ...'
+      end
+      # verify the required parameter 'platform' is set
+      unless platform.is_a?(String) && /\A[a-z][a-z0-9_]{0,39}\z/.match?(platform)
+        fail ArgumentError, "Invalid Data platform when calling FarlookApi.data_platform"
+      end
+      # resource path
+      local_var_path = '/v1/data/platforms/{platform}'.sub('{' + 'platform' + '}', CGI.escape(platform.to_s))
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json']) unless header_params['Accept']
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'Hash<String, Object>'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['bearerAuth']
+
+      new_options = opts.merge(
+        :operation => :"FarlookApi.data_platform",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:GET, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: FarlookApi#data_platform\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # Read Data platforms
+    # Find platforms by name or identifier.
+    # @param [Hash] opts the optional parameters
+    # @option opts [String] :category Catalog category.
+    # @option opts [String] :platform Catalog platform.
+    # @option opts [String] :q Catalog q.
+    # @option opts [Integer] :limit Catalog limit.
+    # @option opts [String] :cursor Catalog cursor.
+    # @return [Hash<String, Object>]
+    def data_platforms(opts = {})
+      data, _status_code, _headers = data_platforms_with_http_info(opts)
+      data
+    end
+
+    # Read Data platforms
+    # Find platforms by name or identifier.
+    # @param [Hash] opts the optional parameters
+    # @option opts [String] :category Catalog category.
+    # @option opts [String] :platform Catalog platform.
+    # @option opts [String] :q Catalog q.
+    # @option opts [Integer] :limit Catalog limit.
+    # @option opts [String] :cursor Catalog cursor.
+    # @return [Array<(Hash<String, Object>, Integer, Hash)>] Hash<String, Object> data, response status code and response headers
+    def data_platforms_with_http_info(opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: FarlookApi.data_platforms ...'
+      end
+      # resource path
+      local_var_path = '/v1/data/platforms'
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+      query_params[:'category'] = opts[:'category'] if !opts[:'category'].nil?
+      query_params[:'platform'] = opts[:'platform'] if !opts[:'platform'].nil?
+      query_params[:'q'] = opts[:'q'] if !opts[:'q'].nil?
+      query_params[:'limit'] = opts[:'limit'] if !opts[:'limit'].nil?
+      query_params[:'cursor'] = opts[:'cursor'] if !opts[:'cursor'].nil?
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json']) unless header_params['Accept']
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'Hash<String, Object>'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['bearerAuth']
+
+      new_options = opts.merge(
+        :operation => :"FarlookApi.data_platforms",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:GET, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: FarlookApi#data_platforms\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
     # Turn a page into readable content
     # Extracts a public page or supported document, including PDFs with a text layer. A configured renderer can retry dynamic pages. Optional schema requests structured JSON after extraction. Browser actions and OCR are unavailable. Set snapshotAsOf for archive-only extraction with optional summary and highlights. All plans use the same credit rates. The maximum cost is reserved upfront. Missing pages are free. Local fallbacks have no AI surcharge. See usage.credits for the final cost.
     # @param extract_request [ExtractRequest]
@@ -802,7 +1246,7 @@ module Farlook
         fail ArgumentError, "invalid value for 'opts[:\"cursor\"]' when calling FarlookApi.logs, must conform to the pattern #{pattern}."
       end
 
-      allowable_values = ["search_basic", "search_advanced", "extract", "map", "crawl", "research", "batch_extract", "website_to_markdown", "ai_readiness", "rewind", "contents"]
+      allowable_values = ["search_basic", "search_advanced", "extract", "map", "crawl", "research", "batch_extract", "website_to_markdown", "ai_readiness", "social", "data", "rewind", "contents"]
       if @api_client.config.client_side_validation && opts[:'operation'] && !allowable_values.include?(opts[:'operation'])
         fail ArgumentError, "invalid value for \"operation\", must be one of #{allowable_values}"
       end

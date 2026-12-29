@@ -10,6 +10,12 @@ All URIs are relative to *https://farlook.invalid*
 | [**contents**](FarlookApi.md#contents) | **POST** /v1/contents | Read archived pages |
 | [**crawl**](FarlookApi.md#crawl) | **POST** /v1/crawl | Read a bounded set of site pages |
 | [**create_monitor**](FarlookApi.md#create_monitor) | **POST** /v1/monitors | Schedule page or site checks |
+| [**data_call**](FarlookApi.md#data_call) | **POST** /v1/data/{platform}/{method} | Call a Farlook Data method |
+| [**data_categories**](FarlookApi.md#data_categories) | **GET** /v1/data/categories | Read Data categories |
+| [**data_method**](FarlookApi.md#data_method) | **GET** /v1/data/methods/{platform}/{method} | Read Data method |
+| [**data_methods**](FarlookApi.md#data_methods) | **GET** /v1/data/methods | Read Data methods |
+| [**data_platform**](FarlookApi.md#data_platform) | **GET** /v1/data/platforms/{platform} | Read Data platform |
+| [**data_platforms**](FarlookApi.md#data_platforms) | **GET** /v1/data/platforms | Read Data platforms |
 | [**extract**](FarlookApi.md#extract) | **POST** /v1/extract | Turn a page into readable content |
 | [**get_monitor**](FarlookApi.md#get_monitor) | **GET** /v1/monitors/{id} | Inspect a monitor and its pages |
 | [**job**](FarlookApi.md#job) | **GET** /v1/jobs/{id} | Get a job and its result |
@@ -447,6 +453,460 @@ end
 ### HTTP request headers
 
 - **Content-Type**: application/json
+- **Accept**: application/json
+
+
+## data_call
+
+> Hash&lt;String, Object&gt; data_call(platform, method, request_body, opts)
+
+Call a Farlook Data method
+
+Check the scope and availability in GET /v1/data/methods/{platform}/{method}. Only methods marked Available accept live requests. Start allows 50 successful Social requests per workspace per UTC month, including pages. Reuse cursors with the same input. Replays outside the permitted retention period return 409.
+
+### Examples
+
+```ruby
+require 'time'
+require 'farlook-sdk'
+# setup authorization
+Farlook.configure do |config|
+  # Configure Bearer authorization: bearerAuth
+  config.access_token = 'YOUR_BEARER_TOKEN'
+end
+
+api_instance = Farlook::FarlookApi.new
+platform = 'platform_example' # String | Platform identifier, e.g. twitter.
+method = 'method_example' # String | Method identifier, e.g. profile.
+request_body = { key: 3.56} # Hash<String, Object> |
+opts = {
+  idempotency_key: 'idempotency_key_example' # String | Use a unique key per logical operation and reuse it for retries with identical input.
+}
+
+begin
+  # Call a Farlook Data method
+  result = api_instance.data_call(platform, method, request_body, opts)
+  p result
+rescue Farlook::ApiError => e
+  puts "Error when calling FarlookApi->data_call: #{e}"
+end
+```
+
+#### Using the data_call_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(Hash&lt;String, Object&gt;, Integer, Hash)> data_call_with_http_info(platform, method, request_body, opts)
+
+```ruby
+begin
+  # Call a Farlook Data method
+  data, status_code, headers = api_instance.data_call_with_http_info(platform, method, request_body, opts)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => Hash&lt;String, Object&gt;
+rescue Farlook::ApiError => e
+  puts "Error when calling FarlookApi->data_call_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **platform** | **String** | Platform identifier, e.g. twitter. |  |
+| **method** | **String** | Method identifier, e.g. profile. |  |
+| **request_body** | [**Hash&lt;String, Object&gt;**](Object.md) |  |  |
+| **idempotency_key** | **String** | Use a unique key per logical operation and reuse it for retries with identical input. | [optional] |
+
+### Return type
+
+**Hash&lt;String, Object&gt;**
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+
+## data_categories
+
+> Hash&lt;String, Object&gt; data_categories(opts)
+
+Read Data categories
+
+List the categories visible to this key. Filter by category, platform or search text.
+
+### Examples
+
+```ruby
+require 'time'
+require 'farlook-sdk'
+# setup authorization
+Farlook.configure do |config|
+  # Configure Bearer authorization: bearerAuth
+  config.access_token = 'YOUR_BEARER_TOKEN'
+end
+
+api_instance = Farlook::FarlookApi.new
+opts = {
+  category: 'category_example', # String | Catalog category.
+  platform: 'platform_example', # String | Catalog platform.
+  q: 'q_example', # String | Catalog q.
+  limit: 56, # Integer | Catalog limit.
+  cursor: 'cursor_example' # String | Catalog cursor.
+}
+
+begin
+  # Read Data categories
+  result = api_instance.data_categories(opts)
+  p result
+rescue Farlook::ApiError => e
+  puts "Error when calling FarlookApi->data_categories: #{e}"
+end
+```
+
+#### Using the data_categories_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(Hash&lt;String, Object&gt;, Integer, Hash)> data_categories_with_http_info(opts)
+
+```ruby
+begin
+  # Read Data categories
+  data, status_code, headers = api_instance.data_categories_with_http_info(opts)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => Hash&lt;String, Object&gt;
+rescue Farlook::ApiError => e
+  puts "Error when calling FarlookApi->data_categories_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **category** | **String** | Catalog category. | [optional] |
+| **platform** | **String** | Catalog platform. | [optional] |
+| **q** | **String** | Catalog q. | [optional] |
+| **limit** | **Integer** | Catalog limit. | [optional] |
+| **cursor** | **String** | Catalog cursor. | [optional] |
+
+### Return type
+
+**Hash&lt;String, Object&gt;**
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+
+## data_method
+
+> Hash&lt;String, Object&gt; data_method(platform, method)
+
+Read Data method
+
+Inspect the input and output schemas, page price, limits and examples for one method.
+
+### Examples
+
+```ruby
+require 'time'
+require 'farlook-sdk'
+# setup authorization
+Farlook.configure do |config|
+  # Configure Bearer authorization: bearerAuth
+  config.access_token = 'YOUR_BEARER_TOKEN'
+end
+
+api_instance = Farlook::FarlookApi.new
+platform = 'platform_example' # String | Platform identifier.
+method = 'method_example' # String | Method identifier.
+
+begin
+  # Read Data method
+  result = api_instance.data_method(platform, method)
+  p result
+rescue Farlook::ApiError => e
+  puts "Error when calling FarlookApi->data_method: #{e}"
+end
+```
+
+#### Using the data_method_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(Hash&lt;String, Object&gt;, Integer, Hash)> data_method_with_http_info(platform, method)
+
+```ruby
+begin
+  # Read Data method
+  data, status_code, headers = api_instance.data_method_with_http_info(platform, method)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => Hash&lt;String, Object&gt;
+rescue Farlook::ApiError => e
+  puts "Error when calling FarlookApi->data_method_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **platform** | **String** | Platform identifier. |  |
+| **method** | **String** | Method identifier. |  |
+
+### Return type
+
+**Hash&lt;String, Object&gt;**
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+
+## data_methods
+
+> Hash&lt;String, Object&gt; data_methods(opts)
+
+Read Data methods
+
+Browse method IDs, prices and delivery status. Planned Social schemas may change before release and have no published price. Only verified entries are available.
+
+### Examples
+
+```ruby
+require 'time'
+require 'farlook-sdk'
+# setup authorization
+Farlook.configure do |config|
+  # Configure Bearer authorization: bearerAuth
+  config.access_token = 'YOUR_BEARER_TOKEN'
+end
+
+api_instance = Farlook::FarlookApi.new
+opts = {
+  category: 'category_example', # String | Catalog category.
+  platform: 'platform_example', # String | Catalog platform.
+  q: 'q_example', # String | Catalog q.
+  limit: 56, # Integer | Catalog limit.
+  cursor: 'cursor_example' # String | Catalog cursor.
+}
+
+begin
+  # Read Data methods
+  result = api_instance.data_methods(opts)
+  p result
+rescue Farlook::ApiError => e
+  puts "Error when calling FarlookApi->data_methods: #{e}"
+end
+```
+
+#### Using the data_methods_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(Hash&lt;String, Object&gt;, Integer, Hash)> data_methods_with_http_info(opts)
+
+```ruby
+begin
+  # Read Data methods
+  data, status_code, headers = api_instance.data_methods_with_http_info(opts)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => Hash&lt;String, Object&gt;
+rescue Farlook::ApiError => e
+  puts "Error when calling FarlookApi->data_methods_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **category** | **String** | Catalog category. | [optional] |
+| **platform** | **String** | Catalog platform. | [optional] |
+| **q** | **String** | Catalog q. | [optional] |
+| **limit** | **Integer** | Catalog limit. | [optional] |
+| **cursor** | **String** | Catalog cursor. | [optional] |
+
+### Return type
+
+**Hash&lt;String, Object&gt;**
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+
+## data_platform
+
+> Hash&lt;String, Object&gt; data_platform(platform)
+
+Read Data platform
+
+Look up a platform and its category identifiers. Use the platform filter to list its methods.
+
+### Examples
+
+```ruby
+require 'time'
+require 'farlook-sdk'
+# setup authorization
+Farlook.configure do |config|
+  # Configure Bearer authorization: bearerAuth
+  config.access_token = 'YOUR_BEARER_TOKEN'
+end
+
+api_instance = Farlook::FarlookApi.new
+platform = 'platform_example' # String | Platform identifier.
+
+begin
+  # Read Data platform
+  result = api_instance.data_platform(platform)
+  p result
+rescue Farlook::ApiError => e
+  puts "Error when calling FarlookApi->data_platform: #{e}"
+end
+```
+
+#### Using the data_platform_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(Hash&lt;String, Object&gt;, Integer, Hash)> data_platform_with_http_info(platform)
+
+```ruby
+begin
+  # Read Data platform
+  data, status_code, headers = api_instance.data_platform_with_http_info(platform)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => Hash&lt;String, Object&gt;
+rescue Farlook::ApiError => e
+  puts "Error when calling FarlookApi->data_platform_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **platform** | **String** | Platform identifier. |  |
+
+### Return type
+
+**Hash&lt;String, Object&gt;**
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+
+## data_platforms
+
+> Hash&lt;String, Object&gt; data_platforms(opts)
+
+Read Data platforms
+
+Find platforms by name or identifier.
+
+### Examples
+
+```ruby
+require 'time'
+require 'farlook-sdk'
+# setup authorization
+Farlook.configure do |config|
+  # Configure Bearer authorization: bearerAuth
+  config.access_token = 'YOUR_BEARER_TOKEN'
+end
+
+api_instance = Farlook::FarlookApi.new
+opts = {
+  category: 'category_example', # String | Catalog category.
+  platform: 'platform_example', # String | Catalog platform.
+  q: 'q_example', # String | Catalog q.
+  limit: 56, # Integer | Catalog limit.
+  cursor: 'cursor_example' # String | Catalog cursor.
+}
+
+begin
+  # Read Data platforms
+  result = api_instance.data_platforms(opts)
+  p result
+rescue Farlook::ApiError => e
+  puts "Error when calling FarlookApi->data_platforms: #{e}"
+end
+```
+
+#### Using the data_platforms_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(Hash&lt;String, Object&gt;, Integer, Hash)> data_platforms_with_http_info(opts)
+
+```ruby
+begin
+  # Read Data platforms
+  data, status_code, headers = api_instance.data_platforms_with_http_info(opts)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => Hash&lt;String, Object&gt;
+rescue Farlook::ApiError => e
+  puts "Error when calling FarlookApi->data_platforms_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **category** | **String** | Catalog category. | [optional] |
+| **platform** | **String** | Catalog platform. | [optional] |
+| **q** | **String** | Catalog q. | [optional] |
+| **limit** | **Integer** | Catalog limit. | [optional] |
+| **cursor** | **String** | Catalog cursor. | [optional] |
+
+### Return type
+
+**Hash&lt;String, Object&gt;**
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
 - **Accept**: application/json
 
 
